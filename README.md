@@ -1,39 +1,29 @@
-# 🛡️ ASTIK.OS — J.A.R.V.I.S. Interface v4.2
+# ASTIK.OS — J.A.R.V.I.S. Interface v4.2
 
-> *A cinematic, Iron Man–inspired personal portfolio & HUD built as a single-file HTML application.*
+An Iron Man-inspired personal portfolio built as a single-file HTML/CSS/JS app.
 
 ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
 ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
 ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
 ![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero-00f0ff)
 
----
+## Overview
 
-## ✨ Overview
+**J.A.R.V.I.S. Interface** is Astik Mishra's developer portfolio styled as a full-screen HUD. Everything lives in one HTML file with no build step, frameworks, or npm dependencies—just open it in a browser.
 
-**J.A.R.V.I.S. Interface** is Astik Mishra's developer portfolio, designed as a full-screen tactical heads-up display inspired by Tony Stark's J.A.R.V.I.S. system. It's a **zero-dependency, single HTML file** — no build tools, no frameworks, no npm installs. Just open it in a browser.
+## Features
 
-```
-NEURAL_CORE: ONLINE
-RTX_TELEMETRY: NOMINAL
-ASTIK.OS: READY
-```
+### Boot Sequence
+Startup animation with concentric rings and a typed system log initializing each section, with a `[ SKIP BOOT ]` option.
 
----
+### Custom Reticle Cursor
+On pointer devices, replaces the default cursor with a mouse-tracking crosshair SVG that shrinks on click.
 
-## 🎬 Features
+### Arc Reactor Hero
+Interactive SVG with three rotating rings (outer, mid, inner), tick marks, and mouse-driven 3D perspective tilt.
 
-### 🔄 Boot Sequence
-An animated startup sequence with expanding concentric rings and a typed system log that initializes subsystems one by one — skippable via `[ SKIP BOOT ]`.
-
-### 🎯 Custom Reticle Cursor
-On desktop (pointer devices), the default cursor is replaced with a crosshair reticle SVG that tracks the mouse, with a press-to-shrink interaction.
-
-### ⚛️ Arc Reactor Hero
-A fully animated, 3D-tiltable arc reactor SVG with three independently rotating rings (outer, mid, inner), tick marks, and a pulsing core glow — responds to mouse movement with perspective transforms.
-
-### 📊 HUD Corner Telemetry
-Four fixed-position readouts displaying:
+### HUD Corner Telemetry
+Four fixed corner readouts:
 | Corner | Data |
 |---|---|
 | **Top-Left** | Live clock (ms precision), session status |
@@ -41,11 +31,11 @@ Four fixed-position readouts displaying:
 | **Bottom-Left** | Mouse X/Y coordinates |
 | **Bottom-Right** | Scroll depth %, audio toggle |
 
-### 🗂️ Project Schematics
-Interactive project cards for four featured builds, each with:
+### Project Cards
+Cards for four featured projects, each with:
 - Status badge (`DEPLOYED` / `ACTIVE_DEV` / `OPEN_SOURCE`)
-- Corner bracket hover animation
-- Click-to-expand modal with architecture overview, engineering highlights, tech stack, and GitHub link
+- Corner bracket hover styling
+- Clickable modal showing architecture notes, highlights, tech stack, and GitHub link
 
 #### Featured Projects
 | Project | Status | Stack |
@@ -55,18 +45,18 @@ Interactive project cards for four featured builds, each with:
 | **Retail Inventory & Sales Analytics** | Open Source | Python, SQL, Analytics |
 | **Smart Campus Reservation System** | Deployed | Python, SQLite3, Full-Stack |
 
-### 📡 Skills Radar & Capability Matrix
-- **Category tabs** for filtering: Core Languages, AI & Local Inference, Mobile & UI, Systems & DevOps
-- **SVG radar chart** drawn dynamically with polygon data shapes
-- **Animated meter bars** with per-skill proficiency percentages that dim/highlight on category selection
+### Skills Radar & Meters
+- Category tabs: Core Languages, AI & Local Inference, Mobile & UI, Systems & DevOps
+- Dynamic SVG radar chart
+- Per-skill progress bars that filter/dim by selected category
 
-### 💬 Transmission Uplink (Contact)
+### Contact Section
 - One-click copy buttons for GitHub, LinkedIn, and email
-- A styled contact form ("Dispatch Transmission") with an animated fill-bar submit effect
-- Resume archive placeholder with status feedback
+- Contact form ("Dispatch Transmission") with submit progress feedback
+- Resume download placeholder with status feedback
 
-### 💻 Interactive Terminal
-A dockable slide-up terminal emulator (`astik@jarvis:~$`) with command history (↑/↓) and built-in directives:
+### Interactive Terminal
+Slide-up terminal (`astik@jarvis:~$`) with arrow-key command history and built-in commands:
 
 ```
 $ help
@@ -81,42 +71,35 @@ AVAILABLE DIRECTIVES:
   clear     - flush terminal buffer
 ```
 
-### 🔥 Overdrive Mode
-Toggle the entire interface from cyan to amber/red alert palette — ring rotation speed increases, all accent colors shift, and the terminal logs the mode change.
+### Overdrive Mode
+Switches the color theme from cyan to amber/red, speeds up ring rotation, and logs the switch in the terminal.
 
-### 🔊 Audio Engine
-Optional Web Audio API–powered sound effects:
-- **Hover** → high sine blip
-- **Click** → square wave tap
-- **Confirm** → dual-tone chime
-- **Alert** → sawtooth growl (overdrive engage)
+### Audio Engine
+Optional Web Audio API sound effects:
+- **Hover**: high sine blip
+- **Click**: square wave tap
+- **Confirm**: dual-tone chime
+- **Alert**: sawtooth tone (when overdrive is toggled)
 
-### 🎨 Visual Effects Layer
-- **Canvas particle field** — floating particles with parallax mouse tracking
-- **CSS grid overlay** — faint perspective grid with radial mask
-- **Scanlines** — CRT-style repeating lines
-- **Vignette** — edge darkening for depth
-- **Noise pulse** — flash layer for feedback events
+### Visual Effects
+- **Canvas particle field**: floating particles with mouse parallax
+- **CSS grid overlay**: background grid with radial mask
+- **Scanlines**: repeating CRT-style lines
+- **Vignette**: edge darkening
+- **Noise pulse**: brief flash layer on feedback events
 
----
+## Getting Started
 
-## 🚀 Getting Started
+Open the HTML file directly in your browser, or serve the folder locally:
 
 ```bash
-# It's a single file. Just open it.
-open Astik____J.A.R.V.I.S._Interface.html
-
-# Or serve it locally
 python -m http.server 8000
-# Then visit http://localhost:8000
+# Then visit http://localhost:8000 and open "Astik __ J.A.R.V.I.S. Interface.html"
 ```
 
-> [!NOTE]
-> No build step, bundler, or package manager required. The entire application — HTML, CSS, and JavaScript — lives in one self-contained file.
+No build step, bundler, or package manager is required. All HTML, CSS, and JavaScript live in `"Astik __ J.A.R.V.I.S. Interface.html"`.
 
----
-
-## 🏗️ Architecture
+## Structure
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -125,7 +108,7 @@ python -m http.server 8000
 │  <style> │     <body>       │     <script>       │
 │          │                  │                    │
 │ CSS vars │ Boot overlay     │ Boot sequence      │
-│ HUD      │ HUD corners (4) │ Canvas particles   │
+│ HUD      │ HUD corners (4)  │ Canvas particles   │
 │ Panels   │ Hero + Reactor   │ Custom cursor      │
 │ Terminal │ Project grid     │ HUD telemetry      │
 │ Modal    │ Skills layout    │ Arc reactor tilt   │
@@ -137,26 +120,22 @@ python -m http.server 8000
 └──────────┴──────────────────┴────────────────────┘
 ```
 
-**Key design decisions:**
-- **Zero dependencies** — Google Fonts loaded via CDN (Orbitron, Rajdhani, JetBrains Mono) are the only external resources
-- **CSS custom properties** — the entire color system is theme-switchable via `--accent`, `--panel-edge`, etc.
-- **Vanilla JS (ES5-compatible)** — no transpilation needed; runs in any modern browser
-- **`prefers-reduced-motion`** — all ring/core animations are disabled for accessibility
-- **Safe-area insets** — full support for notched/island devices via `env()` padding
+Implementation notes:
+- **External resources**: Only loads Orbitron, Rajdhani, and JetBrains Mono from Google Fonts.
+- **Theming**: Colors are controlled by CSS custom properties (`--accent`, `--panel-edge`, etc.).
+- **ES5-compatible JS**: Runs directly in modern browsers with no transpilation.
+- **`prefers-reduced-motion`**: Disables ring and core animations when reduced motion is enabled.
+- **Safe-area insets**: Uses `env()` padding for notched screens.
 
----
+## Responsive Breakpoints
 
-## 📱 Responsive Design
-
-| Breakpoint | Adaptations |
+| Breakpoint | Behavior |
 |---|---|
-| **> 860px** | Full two-column layouts for skills and contact |
-| **520–860px** | Single-column skills; simplified HUD readouts |
-| **< 520px** | Single-column meters; truncated HUD labels; bottom-left HUD hidden |
+| **> 860px** | Two-column layouts for skills and contact |
+| **520-860px** | Single-column skills; compact HUD readouts |
+| **< 520px** | Single-column meters; shortened HUD labels; bottom-left HUD hidden |
 
----
-
-## 🎨 Customization
+## Customization
 
 ### Change the color scheme
 Edit the CSS custom properties in `:root`:
@@ -173,7 +152,7 @@ Edit the CSS custom properties in `:root`:
 ```
 
 ### Add a project
-Push a new object to the `PROJECTS` array in the `<script>` section:
+Add an object to the `PROJECTS` array in `<script>`:
 
 ```js
 {
@@ -189,8 +168,8 @@ Push a new object to the `PROJECTS` array in the `<script>` section:
 }
 ```
 
-### Add a skill category or update proficiency
-Edit the `SKILLS` object — the radar chart and meter bars regenerate automatically:
+### Add a skill category or update values
+Edit the `SKILLS` object (the radar chart and meters update from it):
 
 ```js
 var SKILLS = {
@@ -201,14 +180,6 @@ var SKILLS = {
 };
 ```
 
----
-
-## 📄 License
+## License
 
 © Astik Mishra. All rights reserved.
-
----
-
-<p align="center">
-  <code>ASTIK.OS v4.2 // ALL SYSTEMS NOMINAL</code>
-</p>
