@@ -1,0 +1,67 @@
+name: Validate & Deploy Portfolio
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate HTML structure and repository references
+        run: |
+          python - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+
+          html = Path("index.html").read_text(encoding="utf-8")
+          assert html.lower().startswith("<!doctype html>"), "Missing doctype"
+          assert html.count("<head>") == 1 and html.count("</head>") == 1
+          assert html.count("<body>") == 1 and html.count("</body>") == 1
+          assert "window.claude" not in html
+          assert "https://github.com/astikstark/SYNAPSE-v1.0" in html
+          assert "https://github.com/astikstark/NEUROTRACE-X" in html
+          assert "https://github.com/astikstark/JARVIS_AI" in html
+
+          class CheckParser(HTMLParser):
+              pass
+
+          CheckParser().feed(html)
+          print("Portfolio HTML validation passed.")
+          PY
+
+      - name: Upload GitHub Pages artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
